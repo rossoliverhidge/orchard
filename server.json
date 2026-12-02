@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rossoliverhidge/orchard",
+  "title": "Orchard",
+  "description": "Build iOS apps without a Mac: compile on real Macs, see screenshots, preview, ship to TestFlight.",
+  "repository": {
+    "url": "https://github.com/rossoliverhidge/orchard",
+    "source": "github"
+  },
+  "websiteUrl": "https://orchapp.dev",
+  "version": "0.1.3",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "orchapp",
+      "version": "0.1.3",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

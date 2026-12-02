@@ -52,7 +52,7 @@ Build whatever the user asks for, in whatever style fits it. Nothing here limits
 - **If the reported errors don't explain a failure,** call `build_logs` for the raw `xcodebuild` output.
 - **The simulator has no camera,** no real push notifications and limited sensors. Features that use these need a TestFlight build on a real iPhone; tell the user so instead of faking them.
 - **Error codes from the API come as `code: message`:**
-  - `not_logged_in`: the user runs `npx orchapp login` in a terminal.
+  - `not_logged_in`: call `login` and give the user the link and code it returns. Once they say they have approved, carry on.
   - `apple_not_connected`: call `connect_apple`.
   - `quota_exceeded`: the plan's Mac minutes (and any top-ups) are used up. Tell the user; if they want more, call `account` with `buy_mac_minutes` (Pro and Max) or `upgrade_pro` (free) and give them the link.
   - `free_build_used`: the free plan includes one successful build. If they want to keep going, `account` with `upgrade_pro` gives a link.

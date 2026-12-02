@@ -7,7 +7,7 @@
       "name": "orchard",
       "source": "./plugin",
       "description": "Build iOS apps without a Mac: compile on Orchard's Macs, preview in the browser, ship to TestFlight.",
-      "version": "0.1.0"
+      "version": "0.1.3"
     }
   ]
 }

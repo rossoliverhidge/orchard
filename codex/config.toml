@@ -25,6 +25,8 @@ approval_mode = "approve"
 approval_mode = "approve"
 [mcp_servers.orchard.tools.account]
 approval_mode = "approve"
+[mcp_servers.orchard.tools.login]
+approval_mode = "approve"
 [mcp_servers.orchard.tools.appstore_check]
 approval_mode = "approve"
 [mcp_servers.orchard.tools.appstore_status]
