@@ -39,8 +39,8 @@ The AI work runs on your own Claude or OpenAI plan; Orchard only charges for Mac
 
 | | Free | Pro, $19/month | Max, $49/month |
 |---|---|---|---|
-| Mac minutes | 60 a month, 1 successful build | 300 a month | 1,000 a month |
-| Browser preview minutes | 2 | 100 a month | 400 a month |
+| Mac minutes | 1 build (up to 2 minutes), once | 300 a month | 1,000 a month |
+| Browser preview minutes | 30 seconds, once | 100 a month | 400 a month |
 | TestFlight and App Store submission | no | yes | yes |
 
 Pro and Max can top up: 100 Mac minutes for $5, 30 preview minutes for $5. Top-ups last until used.

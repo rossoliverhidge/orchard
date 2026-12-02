@@ -42,7 +42,7 @@ Build whatever the user asks for, in whatever style fits it. Nothing here limits
 ## Things to know
 
 - **Builds use the user's Mac minutes; previews use preview minutes.** Don't call `check_build` after every small edit. Batch changes, then check. Each build result ends with a line saying what is left; pass it on only when it says running low.
-- **Plans:** Free (1 successful build, 60 Mac minutes, 2 preview minutes), Pro and Max (monthly Mac and preview minutes, TestFlight and App Store submission), plus top-ups for Pro and Max. `account` shows the plan and minutes left. Its buying actions only return a Stripe link: use them only when the user asks, hand the link over, and never pay or open it yourself. The AI work runs on the user's own Claude or OpenAI plan; Orchard minutes only pay for Macs and previews.
+- **Plans:** Free (1 build of up to 2 Mac minutes and a 30-second preview, enough to see Orchard work), Pro and Max (monthly Mac and preview minutes, TestFlight and App Store submission), plus top-ups for Pro and Max. `account` shows the plan and minutes left. Its buying actions only return a Stripe link: use them only when the user asks, hand the link over, and never pay or open it yourself. The AI work runs on the user's own Claude or OpenAI plan; Orchard minutes only pay for Macs and previews.
 - **If a tool says the build is still running,** call `build_status` with the build id instead of starting a new build.
 - **If the reported errors don't explain a failure,** call `build_logs` for the raw `xcodebuild` output.
 - **The simulator has no camera,** no real push notifications and limited sensors. Features that use these need a TestFlight build on a real iPhone; tell the user so instead of faking them.
