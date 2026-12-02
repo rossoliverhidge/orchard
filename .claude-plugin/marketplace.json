@@ -1,0 +1,13 @@
+{
+  "name": "orchard",
+  "owner": { "name": "Orchard", "url": "https://orchapp.dev" },
+  "metadata": { "description": "Orchard plugins for Claude Code" },
+  "plugins": [
+    {
+      "name": "orchard",
+      "source": "./plugin",
+      "description": "Build iOS apps without a Mac: compile on Orchard's Macs, preview in the browser, ship to TestFlight.",
+      "version": "0.1.0"
+    }
+  ]
+}

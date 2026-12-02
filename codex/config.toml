@@ -1,0 +1,9 @@
+# Add to ~/.codex/config.toml
+#
+# Builds can take several minutes. Codex's default MCP tool timeout is short, so raise it;
+# the tools themselves stop waiting after 15 minutes and return a build id for build_status.
+[mcp_servers.orchard]
+command = "npx"
+args = ["-y", "orchapp@0.1", "mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 1200

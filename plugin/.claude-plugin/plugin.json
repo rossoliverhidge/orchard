@@ -1,0 +1,27 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "orchard",
+  "version": "0.1.0",
+  "description": "Build iOS apps without a Mac: compile on Orchard's Macs, preview in the browser, ship to TestFlight.",
+  "author": {
+    "name": "Orchard",
+    "url": "https://orchapp.dev"
+  },
+  "homepage": "https://orchapp.dev",
+  "keywords": [
+    "ios",
+    "swift",
+    "xcode",
+    "testflight",
+    "simulator",
+    "mac"
+  ],
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "api.orchapp.dev",
+      "registry.npmjs.org"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "orchard": {
+      "command": "npx",
+      "args": ["-y", "orchapp@0.1", "mcp"]
+    }
+  }
+}

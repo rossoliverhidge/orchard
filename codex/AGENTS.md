@@ -1,0 +1,45 @@
+# Building iOS apps with Orchard
+
+This machine cannot run Xcode. The `orchard` MCP tools upload the project to a Mac, build it, and send back the result. Use them instead of guessing whether Swift code compiles.
+
+## Project layout Orchard accepts
+
+The folder you pass (default: the current folder) must have one of these at the top level:
+- `MyApp.xcworkspace` or `MyApp.xcodeproj`
+- `project.yml` (XcodeGen). **Prefer this for new projects.** It is plain text, so you can write and edit it reliably, unlike `project.pbxproj`.
+- `Package.swift` (Swift package with an iOS app target)
+
+Starting from nothing, create a minimal XcodeGen project:
+- an iOS 17+ SwiftUI app target;
+- `PRODUCT_BUNDLE_IDENTIFIER` set to something unique, like `com.<user>.<app>`;
+- source files under `<App>/`.
+
+Never put signing keys, certificates, provisioning profiles or `.env` files in the project. Orchard never uploads them anyway. Signing for TestFlight is done on the server with the user's linked Apple account.
+
+## The loop
+
+1. Write or change the Swift code.
+2. Call `check_build`. It compiles for the iOS Simulator and returns errors as `path:line:col: error: message`, with paths relative to the project folder.
+3. Fix **every** error it reports, then call `check_build` again. Repeat until it succeeds. Do not tell the user the app works until `check_build` has succeeded.
+4. To see the UI yourself, call `run_simulator`. It returns screenshot URLs. Look at them and fix layout problems.
+5. When the user wants to try the app, call `preview`. It returns a link they can open in a browser. The link stays the same for the project, so they can keep the tab open. You cannot see that page yourself.
+6. Only when the user asks to ship, call `ship_testflight`:
+   - If it reports that no Apple account is linked, call `connect_apple` and give the user the link it returns.
+   - The first time for an app, it registers the bundle ID and then asks the user to create the app once in App Store Connect. Pass on those steps and wait.
+   - Apps with extensions (widgets, share sheets and so on) cannot be shipped yet.
+   - Never ask the user to paste an API key, `.p8` file or password into the chat.
+
+## Things to know
+
+- **Builds use the user's Mac minutes.** Don't call `check_build` after every small edit. Batch changes, then check.
+- **If a tool says the build is still running,** call `build_status` with the build id instead of starting a new build.
+- **If the reported errors don't explain a failure,** call `build_logs` for the raw `xcodebuild` output.
+- **The simulator has no camera,** no real push notifications and limited sensors. Features that use these need a TestFlight build on a real iPhone; tell the user so instead of faking them.
+- **Error codes from the API come as `code: message`:**
+  - `not_logged_in`: the user runs `npx orchapp login` in a terminal.
+  - `apple_not_connected`: call `connect_apple`.
+  - `quota_exceeded`: tell the user their plan's Mac minutes are used up, and point them to orchapp.dev.
+  - `free_build_used`: the free plan includes one successful build. Point them to orchapp.dev to upgrade.
+  - `app_record_missing`: the user creates the app in App Store Connect (the message says how), then ship again.
+  - `cert_limit`: their Apple account has no free distribution certificate slot. The message lists the certificates; the user decides which one to revoke. Never revoke one yourself.
+  - `apple_key_rejected` / `apple_key_role`: the linked key was revoked or is not Admin. Call `connect_apple` again.
