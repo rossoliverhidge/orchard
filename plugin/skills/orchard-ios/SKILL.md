@@ -37,15 +37,17 @@ Never put signing keys, certificates, provisioning profiles or `.env` files in t
 
 ## Things to know
 
-- **Builds use the user's Mac minutes.** Don't call `check_build` after every small edit. Batch changes, then check.
+- **Builds use the user's Mac minutes; previews use preview minutes.** Don't call `check_build` after every small edit. Batch changes, then check. Each build result ends with a line saying what is left; pass it on only when it says running low.
+- **Plans:** Free (1 successful build, 60 Mac minutes, 2 preview minutes), Pro and Max (monthly Mac and preview minutes, TestFlight and App Store submission), plus top-ups for Pro and Max. `account` shows the plan and minutes left. Its buying actions only return a Stripe link: use them only when the user asks, hand the link over, and never pay or open it yourself. The AI work runs on the user's own Claude or OpenAI plan; Orchard minutes only pay for Macs and previews.
 - **If a tool says the build is still running,** call `build_status` with the build id instead of starting a new build.
 - **If the reported errors don't explain a failure,** call `build_logs` for the raw `xcodebuild` output.
 - **The simulator has no camera,** no real push notifications and limited sensors. Features that use these need a TestFlight build on a real iPhone; tell the user so instead of faking them.
 - **Error codes from the API come as `code: message`:**
   - `not_logged_in`: the user runs `npx orchapp login` in a terminal.
   - `apple_not_connected`: call `connect_apple`.
-  - `quota_exceeded`: tell the user their plan's Mac minutes are used up, and point them to orchapp.dev.
-  - `free_build_used`: the free plan includes one successful build. Point them to orchapp.dev to upgrade.
+  - `quota_exceeded`: the plan's Mac minutes (and any top-ups) are used up. Tell the user; if they want more, call `account` with `buy_mac_minutes` (Pro and Max) or `upgrade_pro` (free) and give them the link.
+  - `free_build_used`: the free plan includes one successful build. If they want to keep going, `account` with `upgrade_pro` gives a link.
+  - `plan_required`: TestFlight and App Store submission are part of Pro and Max. Same as above.
   - `app_record_missing`: the user creates the app in App Store Connect (the message says how), then ship again.
   - `cert_limit`: their Apple account has no free distribution certificate slot. The message lists the certificates; the user decides which one to revoke. Never revoke one yourself.
   - `apple_key_rejected` / `apple_key_role`: the linked key was revoked or is not Admin. Call `connect_apple` again.

@@ -32,7 +32,16 @@ npx orchapp ship             # sign and upload to TestFlight
 
 ## Plans
 
-Free accounts get 1 successful build and 2 minutes of browser preview. See [orchapp.dev](https://orchapp.dev) for paid plans.
+The AI work runs on your own Claude or OpenAI plan; Orchard only charges for Mac build time and browser previews.
+
+| | Free | Pro, $19/month | Max, $49/month |
+|---|---|---|---|
+| Mac minutes | 60 a month, 1 successful build | 300 a month | 1,000 a month |
+| Browser preview minutes | 2 | 100 a month | 400 a month |
+| TestFlight and App Store submission | no | yes | yes |
+
+Pro and Max can top up: 100 Mac minutes for $5, 30 preview minutes for $5. Top-ups last until used.
+`npx orchapp account` (or the `account` tool) shows what is left; `orchard upgrade`, `orchard topup` and `orchard billing` open Stripe pages.
 
 ## Shipping to TestFlight
 
