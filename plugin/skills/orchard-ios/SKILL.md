@@ -14,10 +14,7 @@ The folder you pass (default: the current folder) must have one of these at the 
 - `project.yml` (XcodeGen). **Prefer this for new projects.** It is plain text, so you can write and edit it reliably, unlike `project.pbxproj`.
 - `Package.swift` (Swift package with an iOS app target)
 
-Starting from nothing, create a minimal XcodeGen project:
-- an iOS 17+ SwiftUI app target;
-- `PRODUCT_BUNDLE_IDENTIFIER` set to something unique, like `com.<user>.<app>`;
-- source files under `<App>/`.
+Starting from nothing, call `new_app` (uses no minutes). It writes an XcodeGen project that compiles first time and is ready for TestFlight: a theme of design tokens, an accent colour, a starting app icon, and `LaunchRoute` for opening screens by launch argument. It does not decide what the app is or how it looks; replace and restyle all of it to suit what you are building. If you write a project yourself instead, use XcodeGen, an iOS 17+ SwiftUI target, a unique `PRODUCT_BUNDLE_IDENTIFIER` and sources under `<App>/`.
 
 Never put signing keys, certificates, provisioning profiles or `.env` files in the project. Orchard never uploads them anyway. Signing for TestFlight is done on the server with the user's linked Apple account.
 
@@ -26,7 +23,7 @@ Never put signing keys, certificates, provisioning profiles or `.env` files in t
 1. Write or change the Swift code.
 2. Call `check_build`. It compiles for the iOS Simulator and returns errors as `path:line:col: error: message`, with paths relative to the project folder.
 3. Fix **every** error it reports, then call `check_build` again. Repeat until it succeeds. Do not tell the user the app works until `check_build` has succeeded.
-4. To see the UI yourself, call `run_simulator`. It returns screenshot URLs. Look at them and fix layout problems.
+4. To see the UI yourself, call `run_simulator`. It returns screenshots of the running app (the launch screen, or the `screens` you name, optionally in dark mode). Look at them and fix what looks wrong.
 5. When the user wants to try the app, call `preview`. It returns a link they can open in a browser. The link stays the same for the project, so they can keep the tab open. You cannot see that page yourself.
 6. Only when the user asks to ship, call `ship_testflight`:
    - If it reports that no Apple account is linked, call `connect_apple` and give the user the link it returns.
@@ -34,6 +31,17 @@ Never put signing keys, certificates, provisioning profiles or `.env` files in t
    - Apps with extensions (widgets, share sheets and so on) cannot be shipped yet.
    - Never ask the user to paste an API key, `.p8` file or password into the chat.
 7. When the user wants the app on the App Store, follow `appstore.md` in this skill's folder step by step. It uses `appstore_screenshots`, `appstore_check`, `appstore_submit` and `appstore_status`, and covers the listing, screenshots, privacy answers, age rating and what App Review rejects most. Never submit without the user's explicit go-ahead.
+
+## Getting to a finished app
+
+Build whatever the user asks for, in whatever style fits it. Nothing here limits what the app is, how it looks or how it is put together; it only describes when an app is finished rather than merely compiling.
+
+- **Decide what you are making before coding.** For a new app, or a big change, write a few lines for yourself (and the user, if they want to see it): what the app is for, its main screens, and the look and feel you are going for. Keep that look consistent across every screen.
+- **Everything visible works.** Every tab, button, link and menu does what it says. If something can't work yet, leave it out rather than showing a dead control. No "Coming soon", "TODO", "Lorem ipsum" or `Text("Placeholder")`.
+- **It feels real on first launch.** Show believable content that fits the app (sample entries, a starting state, a clear invitation to add the first item) rather than a blank screen, and keep user data the app creates between launches unless it is meant to be temporary.
+- **The awkward cases are handled.** Empty lists, long text, errors and loading have their own states. It looks right in dark mode and at larger text sizes.
+- **It has its own app icon** (a 1024x1024 image in the asset catalog's AppIcon). A blank icon is the first thing users notice.
+- **Look at it before you call it done.** Make the main screens reachable by launch arguments (for example read `UserDefaults.standard.string(forKey: "screen")`, which `-screen settings` sets), then call `run_simulator` with those `screens` and `dark: true`. Look at every screenshot as a user would: clipped or overlapping text, misaligned or crowded layouts, unreadable colours, empty areas. Fix what you see and look again. Only say the app is finished once the screenshots show it working.
 
 ## Things to know
 

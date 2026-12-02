@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "orchard",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Build iOS apps without a Mac: compile on Orchard's Macs, preview in the browser, ship to TestFlight.",
   "author": {
     "name": "Orchard",

@@ -23,6 +23,7 @@ Copy the block in `codex/config.toml` into `~/.codex/config.toml`, and `codex/AG
 ## Terminal
 
 ```
+npx orchapp new MyApp        # start a SwiftUI app ready to build and ship
 npx orchapp build            # compile on a Mac, show errors
 npx orchapp preview          # browser preview link
 npx orchapp screenshots      # simulator screenshots
