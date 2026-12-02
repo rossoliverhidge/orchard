@@ -1,6 +1,6 @@
 ---
 name: orchard-ios
-description: Build, run and ship iOS/SwiftUI apps from a machine without Xcode by using Orchard's Macs. Use when writing or changing Swift/iOS code and you need to compile it, see it running, give the user a preview link, or upload to TestFlight.
+description: Build, run and ship iOS/SwiftUI apps from a machine without Xcode by using Orchard's Macs. Use when writing or changing Swift/iOS code and you need to compile it, see it running, give the user a preview link, upload to TestFlight, or submit to the App Store.
 ---
 
 # Building iOS apps with Orchard
@@ -33,6 +33,7 @@ Never put signing keys, certificates, provisioning profiles or `.env` files in t
    - The first time for an app, it registers the bundle ID and then asks the user to create the app once in App Store Connect. Pass on those steps and wait.
    - Apps with extensions (widgets, share sheets and so on) cannot be shipped yet.
    - Never ask the user to paste an API key, `.p8` file or password into the chat.
+7. When the user wants the app on the App Store, follow `appstore.md` in this skill's folder step by step. It uses `appstore_screenshots`, `appstore_check`, `appstore_submit` and `appstore_status`, and covers the listing, screenshots, privacy answers, age rating and what App Review rejects most. Never submit without the user's explicit go-ahead.
 
 ## Things to know
 
@@ -48,3 +49,6 @@ Never put signing keys, certificates, provisioning profiles or `.env` files in t
   - `app_record_missing`: the user creates the app in App Store Connect (the message says how), then ship again.
   - `cert_limit`: their Apple account has no free distribution certificate slot. The message lists the certificates; the user decides which one to revoke. Never revoke one yourself.
   - `apple_key_rejected` / `apple_key_role`: the linked key was revoked or is not Admin. Call `connect_apple` again.
+  - `listing_missing` / `listing_invalid`: create or fix `appstore/listing.json`; the message names each field.
+  - `not_ready`: `appstore_submit` refused because checks failed. Fix the FIX lines and check again.
+  - `submit_failed`: a step at Apple failed; the message says which. Fix it and submit again (finished steps are reused).
