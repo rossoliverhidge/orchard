@@ -7,3 +7,27 @@ command = "npx"
 args = ["-y", "orchapp@0.1", "mcp"]
 startup_timeout_sec = 30
 tool_timeout_sec = 1200
+
+# Building, previewing and screenshots run without asking each time.
+# Anything that publishes or touches your Apple account (ship_testflight, appstore_submit,
+# connect_apple) is left out on purpose, so Codex still asks before those.
+[mcp_servers.orchard.tools.new_app]
+approval_mode = "approve"
+[mcp_servers.orchard.tools.check_build]
+approval_mode = "approve"
+[mcp_servers.orchard.tools.run_simulator]
+approval_mode = "approve"
+[mcp_servers.orchard.tools.preview]
+approval_mode = "approve"
+[mcp_servers.orchard.tools.build_status]
+approval_mode = "approve"
+[mcp_servers.orchard.tools.build_logs]
+approval_mode = "approve"
+[mcp_servers.orchard.tools.account]
+approval_mode = "approve"
+[mcp_servers.orchard.tools.appstore_check]
+approval_mode = "approve"
+[mcp_servers.orchard.tools.appstore_status]
+approval_mode = "approve"
+[mcp_servers.orchard.tools.appstore_screenshots]
+approval_mode = "approve"
